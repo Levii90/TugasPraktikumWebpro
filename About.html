@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>About | CyberVault</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+    color: #e0e6ed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+
+.main-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,212,255,0.3);
+    z-index: 1000;
+}
+
+.nav-bar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00d4ff;
+    letter-spacing: 2px;
+    text-decoration: none; /* Menambahkan ini untuk menghilangkan underline pada link */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #e0e6ed;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+}
+
+.auth-buttons a {
+    padding: 0.6rem 1.4rem;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-masuk {
+    color: #e0e6ed;
+    border: 1px solid rgba(0,212,255,0.4);
+}
+
+.btn-daftar {
+    background: linear-gradient(45deg,#00d4ff,#0099cc);
+    color: #fff;
+}
+
+.page-section {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 4rem 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+}
+
+.page-section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #00d4ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-section > p {
+    text-align: center;
+    color: #b8c1cc;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
+.service-grid, .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.service-card, .feature-card {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before, .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.service-card:hover::before, .feature-card:hover::before {
+    left: 100%;
+}
+
+.service-card:hover, .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+    border-color: rgba(0, 212, 255, 0.4);
+}
+
+.service-card .icon, .feature-card .icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.service-card h3, .feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #00d4ff;
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+}
+
+.service-card p, .feature-card p {
+    color: #b8c1cc;
+    line-height: 1.5;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(26, 26, 46, 0.9));
+}
+
+.auth-form-box {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 20px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.auth-form-box h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #00d4ff;
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.auth-form-box input {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 10px;
+    color: #e0e6ed;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.auth-form-box input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-form-box input::placeholder {
+    color: #888;
+}
+
+.auth-form-box a {
+    color: #00d4ff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.auth-form-box a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+}
+
+.auth-form-box p {
+    text-align: center;
+    margin-top: 1rem;
+    color: #b8c1cc;
+}
+
+
+.page-content {
+    flex: 1;
+}
+
+.cyber-title {
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 12px rgba(0,255,255,0.7),
+        0 0 30px rgba(0,255,255,0.4);
+}
+
+.cyber-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 20px;
+    padding: 35px;
+    animation: fadeUp 0.9s ease;
+    transition: 0.4s;
+}
+
+.cyber-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px rgba(0,255,255,0.4);
+}
+
+.cyber-highlight {
+    background: linear-gradient(90deg, rgba(0,255,255,0.25), rgba(0,123,255,0.25));
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-content {
+    padding-top: 120px;
+}
+
+.cyber-title {
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0,255,255,0.6);
+}
+
+
+
+.cyber-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px rgba(0,255,255,0.4);
+}
+
+.cyber-highlight {
+    background: linear-gradient(90deg, rgba(0,255,255,0.25), rgba(0,123,255,0.25));
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.main-footer {
+    background: rgba(0, 0, 0, 0.95);
+    border-top: 1px solid rgba(0, 212, 255, 0.2);
+    padding: 3rem 2rem 1rem;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-links h4, .social-media h4 {
+    color: #00d4ff;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+}
+
+.footer-links ul, .social-media {
+    list-style: none;
+}
+
+.footer-links a, .social-media a {
+    color: #b8c1cc;
+    text-decoration: none;
+    display: block;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover, .social-media a:hover {
+    color: #00d4ff;
+    padding-left: 1rem;
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+}
+
+.social-media {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.social-media a {
+    padding: 0.5rem 1rem;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.copyright {
+    text-align: center;
+    color: #666;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 2rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+    <nav class="nav-bar">
+        <a class="logo" href="HomePage.html">CyberVault</a>
+        <ul class="nav-links">
+            <li><a href="loginpage.html">Service</a></li>
+            <li><a href="loginpage.html">Features</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="loginpage.html">Lapor</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <a href="loginpage.html" class="btn-masuk">Sign in</a>
+            <a href="daftarakun.html" class="btn-daftar">Sign up</a>
+        </div>
+    </nav>
+</header>
+
+
+<div class="page-content">
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="cyber-title">Tentang CyberVault</h1>
+        <p class="text-info mt-2">Keamanan Siber & Perlindungan Privasi Digital</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-8">
+            <div class="cyber-card">
+                <h4>🛡️ Tentang CyberVault</h4>
+                <p class="mt-3">
+                    <strong>CyberVault</strong> merupakan sebuah proyek website keamanan siber
+                    yang dikembangkan oleh kelompok kami sebagai respons terhadap
+                    meningkatnya ancaman digital di era modern.
+                </p>
+                <p>
+                    Maraknya kasus peretasan akun, kebocoran data pribadi, penipuan online,
+                    serta penyalahgunaan informasi menjadi latar belakang utama
+                    lahirnya CyberVault. Kami melihat masih rendahnya kesadaran pengguna
+                    internet terhadap pentingnya keamanan dan privasi digital.
+                </p>
+                <p>
+                    Melalui CyberVault, kami berkomitmen menghadirkan sebuah platform yang
+                    tidak hanya berfungsi sebagai sistem perlindungan data, tetapi juga
+                    sebagai media edukasi untuk membantu pengguna memahami serta
+                    menerapkan keamanan siber dalam kehidupan digital sehari-hari.
+                </p>
+
+                <div class="cyber-highlight mt-4">
+                    “Data Anda. Kendali Anda. Keamanan Total.”
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="cyber-card mb-4">
+                <h5>🎯 Visi</h5>
+                <p class="mt-2 small">
+                    Menjadi platform keamanan siber yang terpercaya
+                    dan mudah digunakan oleh seluruh lapisan masyarakat.
+                </p>
+            </div>
+
+            <div class="cyber-card">
+                <h5>🚀 Misi</h5>
+                <ul class="small mt-2">
+                    <li>Meningkatkan kesadaran keamanan digital</li>
+                    <li>Melindungi data dan privasi pengguna</li>
+                    <li>Menyediakan sistem keamanan yang modern</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="main-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h3 style="font-size:2rem; background:linear-gradient(90deg,#00d4ff,#00ffaa); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+        CyberVault
+      </h3>
+      <p style="color:#8892b0; max-width:300px;">Keamanan siber modern untuk masa depan digital Anda.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Link Cepat</h4>
+      <ul>
+        <li><a href="HomePage.html">Home</a></li>
+        <li><a href="loginpage.html">Service</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="https://web.whatsapp.com/">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Ikuti Kami</h4>
+      <ul>
+        <li>
+          <a href="https://facebook.com" target="_blank">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i> Instagram
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com" target="_blank">
+            <i class="fab fa-twitter"></i> Twitter
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2025 <span>CyberVault</span>. All rights reserved.
+  </div>
+</footer>
+</body>
+</html>
